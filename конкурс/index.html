@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Города Подмосковья в битве за Москву</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: Georgia, 'Times New Roman', serif;
+        /* УБРАН ЧЕРНЫЙ ГРАДИЕНТ - ТАНКИ ТЕПЕРЬ ВИДНЫ */
+        background: url('images/tanks_bg.jpg') center/cover scroll no-repeat;
+        background-color: #1a1a1a;
+        color: #f2e8d5;
+        line-height: 1.7;
+    }
+
+    /* --- ШАПКА С ПРОШЛЫМ ФОНОМ --- */
+    header {
+        background: linear-gradient(rgba(15,5,5,0.75), rgba(15,5,5,0.92)),
+                    url('images/header.jpg') center/cover no-repeat;
+        background-color: #1a0505;
+        border-bottom: 4px solid #c62828;
+        padding: 80px 20px;
+        text-align: center;
+        position: relative;
+    }
+
+    header::before, header::after {
+        content: "★";
+        position: absolute;
+        top: 15px;
+        font-size: 26px;
+        color: #e53935;
+    }
+    header::before { left: 20px; }
+    header::after { right: 20px; }
+
+    header h1 {
+        font-size: 2.2em;
+        color: #ffffff;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,1);
+    }
+
+    header p {
+        color: #ffb3a8;
+        font-style: italic;
+        font-size: 1.15em;
+        text-shadow: 1px 1px 4px rgba(0,0,0,1);
+    }
+
+    /* --- АВТОРЫ В ШАПКЕ --- */
+    .authors {
+        margin-top: 15px;
+        font-size: 0.95em;
+        color: #e8c56a;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        text-shadow: 1px 1px 3px rgba(0,0,0,1);
+    }
+
+    /* --- НАВИГАЦИЯ --- */
+    nav {
+        background-color: #1a0505;
+        border-bottom: 2px solid #c62828;
+        padding: 14px 10px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    nav a {
+        color: #f2e8d5;
+        text-decoration: none;
+        font-size: 0.95em;
+        padding: 8px 16px;
+        border: 1px solid #c62828;
+        border-radius: 4px;
+        transition: background-color 0.3s, color 0.3s;
+    }
+
+    nav a:hover {
+        background-color: #c62828;
+        color: #ffffff;
+    }
+
+    main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 30px 20px;
+    }
+
+    section {
+        margin-bottom: 45px;
+        padding: 30px;
+        /* БЛОКИ СДЕЛАНЫ ЧУТЬ ПРОЗРАЧНЫМИ, ЧТОБЫ ФОН-ТАНКИ ПРОСВЕЧИВАЛ */
+        background-color: rgba(21, 21, 21, 0.92);
+        backdrop-filter: blur(4px);
+        border: 1px solid #2a2a2a;
+        border-left: 6px solid #c62828;
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+    }
+
+    section h2 {
+        font-size: 1.6em;
+        color: #ff6b5e;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px dashed #2a2a2a;
+    }
+
+    section p {
+        margin-bottom: 12px;
+        text-align: justify;
+        color: #f2e8d5;
+    }
+
+    /* --- СТИЛИ ДЛЯ ФОТО --- */
+    .photo {
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .photo img {
+        max-width: 100%;
+        width: 700px;
+        height: auto;
+        border: 3px solid #2a2a2a;
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.9);
+        transition: transform 0.3s, border-color 0.3s;
+        background-color: #1a1a1a;
+    }
+
+    .photo img:hover {
+        transform: scale(1.02);
+        border-color: #c62828;
+    }
+
+    .photo figcaption {
+        margin-top: 8px;
+        font-size: 0.85em;
+        color: #b8a888;
+        font-style: italic;
+    }
+
+    /* --- ГАЛЕРЕЯ ГЕРОЕВ (3 В РЯД) --- */
+    .heroes-gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 25px 0;
+    }
+
+    .hero-card {
+        background: #1f0a0a;
+        border: 1px solid #c62828;
+        border-radius: 6px;
+        padding: 15px;
+        text-align: center;
+    }
+
+    .hero-card img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 4px;
+        border: 2px solid #2a2a2a;
+        margin-bottom: 10px;
+    }
+
+    .hero-card h4 {
+        color: #ff6b5e;
+        font-size: 1.1em;
+        margin-bottom: 5px;
+    }
+
+    .hero-card p {
+        font-size: 0.85em;
+        color: #b8a888;
+        margin-bottom: 0;
+        text-align: center;
+    }
+
+    /* --- БЛОК С МУЗЫКОЙ --- */
+    .music-box {
+        background-color: #1f0a0a;
+        border: 2px solid #c62828;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 25px 0;
+        text-align: center;
+    }
+
+    .music-box h3 {
+        color: #ff6b5e;
+        margin-bottom: 10px;
+    }
+
+    .music-box p {
+        font-style: italic;
+        color: #e8c56a;
+        margin-bottom: 15px;
+    }
+
+    .music-box audio {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    /* --- ФАКТ --- */
+    .fact {
+        background-color: #242424;
+        border-left: 4px solid #9e9e9e;
+        padding: 12px 18px;
+        margin: 15px 0;
+        font-style: italic;
+        color: #f2e8d5;
+        border-radius: 0 4px 4px 0;
+        box-shadow: inset 0 0 0 1px #333333;
+    }
+
+    .fact strong { color: #e8c56a; font-style: normal; }
+
+    /* --- ТАЙМЛАЙН --- */
+    .timeline { list-style: none; position: relative; padding-left: 0; }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 18px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background-color: #c62828;
+    }
+
+    .timeline li {
+        position: relative;
+        padding: 12px 0 12px 50px;
+        margin-bottom: 8px;
+        color: #f2e8d5;
+    }
+
+    .timeline li::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 18px;
+        width: 14px;
+        height: 14px;
+        background-color: #c62828;
+        border-radius: 50%;
+        border: 2px solid #0d0d0d;
+    }
+
+    .timeline li strong { color: #ff6b5e; }
+
+    /* --- ПОДВАЛ С АВТОРАМИ --- */
+    footer {
+        background-color: #1a0505;
+        border-top: 3px solid #c62828;
+        text-align: center;
+        padding: 25px 20px;
+        color: #f2e8d5;
+        font-size: 0.9em;
+    }
+
+    footer .footer-authors {
+        color: #e8c56a;
+        font-weight: bold;
+        margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+        header { padding: 50px 15px; }
+        header h1 { font-size: 1.3em; }
+        header p { font-size: 0.95em; }
+        section { padding: 20px; }
+        nav a { font-size: 0.75em; padding: 6px 9px; }
+        .photo img { width: 100%; }
+        .hero-card img { height: 200px; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Города Подмосковья в битве за Москву</h1>
+    <p>1941–1942 гг. — рубежи, которые не сдали</p>
+    <div class="authors">
+        Авторы: Махова Д. А. и Новодворский Д. А. (2ИСИП-225) • Руководитель: Мамцев Г. Э.
+    </div>
+</header>
+
+<nav>
+    <a href="#intro">Введение</a>
+    <a href="#music">Музыка</a>
+    <a href="#volokolamsk">Волоколамск</a>
+    <a href="#heroes">Герои</a>
+    <a href="#klin">Клин</a>
+    <a href="#istra">Истра</a>
+    <a href="#mozhaysk">Можайск</a>
+    <a href="#narofominsk">Наро-Фоминск</a>
+    <a href="#serpukhov">Серпухов</a>
+    <a href="#tula">Тула</a>
+    <a href="#itogi">Итоги</a>
+</nav>
+
+<main>
+
+    <section id="intro">
+        <h2>Введение</h2>
+        <p>Осенью 1941 года фронт приблизился к столице. На пути немецких войск встали города и посёлки Московской области. Каждый из них стал узлом обороны: здесь создавались рубежи, формировались дивизии и ополченческие отряды, действовали партизаны.</p>
+        <p>В работе рассматриваются конкретные населённые пункты, принявшие на себя удар врага: Волоколамск, Клин, Истра, Можайск, Наро-Фоминск, Серпухов, Тула и другие. Цель — показать, как география Подмосковья превратилась в линию фронта.</p>
+        <div class="fact">
+            <strong>Ключевая мысль:</strong> битва за Москву — это не только сражение за город, но и борьба за каждую дорогу, станцию и высоту на подступах к столице.
+        </div>
+    </section>
+
+    <!-- БЛОК С МУЗЫКОЙ -->
+    <section id="music">
+        <h2>Музыка военных лет</h2>
+        <div class="music-box">
+            <h3>«Марш защитников Москвы»</h3>
+            <p>Музыка: Б. Мокроусов, слова: А. Сурков (1941). Одна из главных песен обороны столицы.</p>
+            <audio controls>
+                <source src="images/march.mp3" type="audio/mpeg">
+                Ваш браузер не поддерживает аудио.
+            </audio>
+        </div>
+        <div class="fact">
+            <strong>Интересно:</strong> В ноябре 1941 года стихи Алексея Суркова были опубликованы в газете «Красноармейская правда», а затем положены на музыку Борисом Мокроусовым. Марш стал символом решимости защитить столицу.
+        </div>
+    </section>
+
+    <section id="volokolamsk">
+        <h2>Волоколамск</h2>
+        <figure class="photo">
+            <img src="images/volokolamsk.jpg" alt="Мемориал панфиловцам у Дубосеково">
+            <figcaption>Мемориал героям-панфиловцам у разъезда Дубосеково. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Волоколамское направление стало одним из самых опасных в октябре 1941 года. Здесь держала оборону 316-я стрелковая дивизия под командованием генерала И. В. Панфилова. Бои шли у разъезда Дубосеково, где бойцы 1075-го стрелкового полка остановили танковую атаку противника.</p>
+        <div class="fact">
+            <strong>Факт:</strong> 316-я дивизия за стойкость в боях под Волоколамском была переименована в 8-ю гвардейскую.
+        </div>
+        <p>Город неоднократно переходил из рук в руки. Оборона Волоколамска позволила выиграть время для сосредоточения резервов на волоколамском направлении.</p>
+        <figure class="photo">
+            <img src="images/tanks_bg.jpg" alt="Танки на защите Москвы">
+            <figcaption>Советские танки на подступах к Москве. Ноябрь 1941 г. Источник: Wikimedia Commons</figcaption>
+        </figure>
+    </section>
+
+    <section id="heroes">
+        <h2>Герои битвы за Москву</h2>
+        <div class="heroes-gallery">
+            <div class="hero-card">
+                <img src="images/panfilov.jpg" alt="Генерал И. В. Панфилов">
+                <h4>И. В. Панфилов</h4>
+                <p>Командир 316-й стрелковой дивизии, герой обороны Волоколамска.</p>
+            </div>
+            <div class="hero-card">
+                <img src="images/dovator.jpg" alt="Генерал Л. М. Доватор">
+                <h4>Л. М. Доватор</h4>
+                <p>Командир кавалерийского корпуса, действовавшего на подступах к Москве.</p>
+            </div>
+            <div class="hero-card">
+                <img src="images/katukov.jpg" alt="Генерал М. Е. Катуков">
+                <h4>М. Е. Катуков</h4>
+                <p>Командир 1-й гвардейской танковой бригады, защищавшей подступы к столице.</p>
+            </div>
+        </div>
+        <div class="fact">
+            <strong>Факт:</strong> Танкисты Катукова и кавалеристы Доватора вместе с панфиловцами держали оборону на волоколамском направлении, не давая врагу прорваться к Москве.
+        </div>
+    </section>
+
+    <section id="klin">
+        <h2>Клин</h2>
+        <figure class="photo">
+            <img src="images/klin.jpg" alt="Клин в годы войны">
+            <figcaption>Клин. Фото военных лет. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Клин — важный узел дорог на северо-западе Подмосковья. В ноябре 1941 года город был захвачен противником, но бои за него не прекращались. Немецкие войска стремились использовать клинское направление для выхода к Москве с северо-запада.</p>
+        <p>В ходе контрнаступления советских войск в декабре 1941 года Клин был освобождён. Освобождение города стало частью общего наступления на московском направлении.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Клин освобождён 15 декабря 1941 года в ходе Клинско-Солнечногорской наступательной операции.
+        </div>
+    </section>
+
+    <section id="istra">
+        <h2>Истра</h2>
+        <figure class="photo">
+            <img src="images/istra.jpg" alt="Разрушенная Истра, 1941">
+            <figcaption>Истра после боёв 1941 года. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Истра оказалась на пути немецкого наступления. В районе Истры создавались оборонительные рубежи, шли тяжёлые бои. Город был сильно разрушен, но сопротивление на истринском направлении замедлило продвижение противника.</p>
+        <p>В декабре 1941 года Истра была освобождена. Восстановление города стало символом возвращения жизни на освобождённые территории.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Истра освобождена 11 декабря 1941 года.
+        </div>
+    </section>
+
+    <section id="mozhaysk">
+        <h2>Можайск</h2>
+        <figure class="photo">
+            <img src="images/mozhaysk.jpg" alt="ДОТ Можайской линии обороны">
+            <figcaption>ДОТ Можайской линии обороны. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Можайск — ключевой пункт Можайской линии обороны. Здесь проходили позиции, прикрывавшие западные подступы к Москве. Бои за Можайск носили затяжной характер: город был захвачен в октябре 1941 года и освобождён в январе 1942 года.</p>
+        <p>Можайское направление имело стратегическое значение: через город шли дороги к столице. Оборона на этом рубеже стала частью системы оборонительных линий Подмосковья.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Можайск освобождён 20 января 1942 года.
+        </div>
+    </section>
+
+    <section id="narofominsk">
+        <h2>Наро-Фоминск</h2>
+        <figure class="photo">
+            <img src="images/narofominsk.jpg" alt="Наро-Фоминск в годы войны">
+            <figcaption>Наро-Фоминск. Фото военных лет. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Наро-Фоминск стал местом упорных боёв на юго-западном направлении. Город неоднократно переходил из рук в руки. Оборона Наро-Фоминска сковывала силы противника и не позволяла ему развить наступление в этом районе.</p>
+        <p>Бои под Наро-Фоминском продолжались с октября 1941 года до освобождения города в декабре 1941 — январе 1942 года.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Наро-Фоминск освобождён 26 декабря 1941 года.
+        </div>
+    </section>
+
+    <section id="serpukhov">
+        <h2>Серпухов</h2>
+        <figure class="photo">
+            <img src="images/serpukhov.jpg" alt="Оборона Серпухова">
+            <figcaption>Серпухов в период обороны. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Серпухов прикрывал южные подступы к Москве. Здесь формировались оборонительные рубежи, действовали ополченческие формирования. Город был важным транспортным узлом на юге Подмосковья.</p>
+        <p>Оборона Серпухова не позволила противнику прорваться к столице с юга. В декабре 1941 года город стал одним из пунктов, откуда началось контрнаступление.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Серпухов освобождён 25 декабря 1941 года.
+        </div>
+    </section>
+
+    <section id="tula">
+        <h2>Тула</h2>
+        <figure class="photo">
+            <img src="images/tula.jpg" alt="Тульский рабочий полк">
+            <figcaption>Тульский рабочий полк. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Тула — город-герой, сыгравший особую роль в битве за Москву. Оборона Тулы в октябре–декабре 1941 года сорвала планы противника по обходу Москвы с юга. Город фактически оказался в полуокружении, но не был взят.</p>
+        <p>Тульские рабочие отряды и части гарнизона вместе держали оборону. Тула стала южным щитом столицы.</p>
+        <div class="fact">
+            <strong>Факт:</strong> Оборона Тулы продолжалась с 24 октября по 5 декабря 1941 года. За мужество и стойкость Туле присвоено звание «Город-герой».
+        </div>
+    </section>
+
+    <section id="itogi">
+        <h2>Итоги</h2>
+        <figure class="photo">
+            <img src="images/map.jpg" alt="Карта битвы за Москву">
+            <figcaption>Схема обороны Москвы 1941–1942 гг. Источник: Wikimedia Commons</figcaption>
+        </figure>
+        <p>Города Подмосковья образовали цепь оборонительных рубежей, которая задержала наступление противника на Москву. Волоколамск, Клин, Истра, Можайск, Наро-Фоминск, Серпухов и Тула — каждый из них внёс вклад в общий результат битвы.</p>
+        <div class="fact">
+            <strong>Вывод:</strong> оборона Подмосковья показала, что сопротивление на конкретных рубежах и в конкретных населённых пунктах способно изменить ход крупнейшей операции.
+        </div>
+        <h3 style="color:#ff6b5e; margin:20px 0 10px;">Хронология освобождения</h3>
+        <ul class="timeline">
+            <li><strong>5 декабря 1941</strong> — начало контрнаступления советских войск под Москвой.</li>
+            <li><strong>11 декабря 1941</strong> — освобождена Истра.</li>
+            <li><strong>15 декабря 1941</strong> — освобождён Клин.</li>
+            <li><strong>25 декабря 1941</strong> — освобождён Серпухов.</li>
+            <li><strong>26 декабря 1941</strong> — освобождён Наро-Фоминск.</li>
+            <li><strong>20 января 1942</strong> — освобождён Можайск.</li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    Конкурсная работа • Тема 4.4.6 • КИПФИН, 2026
+    <div class="footer-authors">
+        Авторы: Махова Д. А., Новодворский Д. А. (2ИСИП-225) • Руководитель: Мамцев Г. Э.
+    </div>
+</footer>
+
+</body>
+</html>
